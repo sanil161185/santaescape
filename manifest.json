@@ -1,35 +1,25 @@
 {
-  {
   "name": "Santa Escape",
   "short_name": "Santa Escape",
-  "description": "Christmas Santa & Reindeer escape arcade game.",
-  "start_url": "./",
-  "scope": "./",
+  "id": "/santaescape/",
+  "start_url": "/santaescape/",
+  "scope": "/santaescape/",
   "display": "standalone",
+  "orientation": "portrait",
+  "dir": "ltr",
   "background_color": "#0f172a",
   "theme_color": "#0f172a",
-  "icons": [
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    }
-  ]
-}
-  "background_color": "#ffffff",
-  "dir": "ltr",
-  "display": "standalone",
-  "name": "sanil161185.github",
-  "orientation": "any",
-  "scope": "/",
-  "short_name": "sanil161185.github",
-  "start_url": "/",
-  "theme_color": "#ffffff",
-  "id": "santaescape",
   "description": "Guide Santa through an escalating holiday arena! Dodge wild yellow and frosty blue reindeers, evade relentless monster elfs that speed up over time, grab festive gift power-ups, and defuse 2-second impact bombs to claim the ultimate Victory Star.",
   "categories": [
     "entertainment",
     "games"
+  ],
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }
