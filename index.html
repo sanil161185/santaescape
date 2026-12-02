@@ -4,12 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Christmas Reindeer &amp; Santa Escape</title>
-  
-  <!-- PWA Manifest & Theme -->
+
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#0f172a" />
-  <link rel="icon" type="image/png" href="./icon-512.png" />
-  <link rel="apple-touch-icon" href="./icon-512.png" />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="apple-touch-icon" href="./icon.png" />
 
   <style>
     * {
@@ -154,7 +153,6 @@
   </div>
 
   <script>
-    // Register Service Worker for PWA
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -186,122 +184,4 @@
       }
       if (audioCtx.state === 'running') {
         audioBadge.textContent = 'Audio: ON';
-        audioBadge.style.color = '#4ade80';
-      } else {
-        audioBadge.textContent = `Audio: ${audioCtx.state}`;
-        audioBadge.style.color = '#fbbf24';
-      }
-    }
-
-    async function unlockAudio() {
-      try {
-        if (!audioCtx && AudioCtx) {
-          audioCtx = new AudioCtx();
-        }
-        if (audioCtx && audioCtx.state !== 'running') {
-          await audioCtx.resume();
-        }
-        updateAudioBadge();
-        return Boolean(audioCtx && audioCtx.state === 'running');
-      } catch (err) {
-        updateAudioBadge();
-        return false;
-      }
-    }
-
-    function playTone(freq, type, duration, vol = 0.2, attack = 0.01) {
-      if (!audioCtx) {
-        unlockAudio();
-      }
-      if (!audioCtx || audioCtx.state !== 'running') {
-        updateAudioBadge();
-        return;
-      }
-      try {
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, now);
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(vol, now + attack);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + duration + 0.03);
-      } catch (err) {
-        updateAudioBadge();
-      }
-    }
-
-    const soothingNotes = [261.63, 329.63, 392.00, 329.63, 293.66, 349.23, 440.00, 349.23];
-
-    function startSoothingMusic() {
-      stopSoothingMusic();
-      bgmStep = 0;
-      bgmTimer = setInterval(() => {
-        if (!running) return;
-        if (audioCtx && audioCtx.state !== 'running') {
-          audioCtx.resume().then(updateAudioBadge).catch(() => {});
-        }
-        const note = soothingNotes[bgmStep % soothingNotes.length];
-        playTone(note, 'sine', 0.95, 0.09, 0.14);
-        bgmStep += 1;
-      }, 650);
-    }
-
-    function stopSoothingMusic() {
-      if (bgmTimer) {
-        clearInterval(bgmTimer);
-        bgmTimer = null;
-      }
-    }
-
-    function playAlertHitSound() {
-      playTone(880, 'square', 0.14, 0.25, 0.005);
-      setTimeout(() => playTone(660, 'sawtooth', 0.22, 0.28, 0.005), 110);
-    }
-
-    function playDefuseSound() {
-      playTone(523.25, 'sine', 0.15, 0.2, 0.01);
-      setTimeout(() => playTone(659.25, 'sine', 0.22, 0.22, 0.01), 110);
-    }
-
-    function playRewardSound(isDouble) {
-      playTone(587.33, 'triangle', 0.12, 0.22, 0.01);
-      setTimeout(() => playTone(783.99, 'triangle', 0.14, 0.24, 0.01), 90);
-      if (isDouble) {
-        setTimeout(() => playTone(1046.5, 'sine', 0.25, 0.26, 0.01), 180);
-      }
-    }
-
-    function playVictorySound() {
-      stopSoothingMusic();
-      playTone(523.25, 'triangle', 0.16, 0.24, 0.01);
-      setTimeout(() => playTone(659.25, 'triangle', 0.16, 0.24, 0.01), 130);
-      setTimeout(() => playTone(783.99, 'triangle', 0.18, 0.26, 0.01), 260);
-      setTimeout(() => playTone(1046.5, 'sine', 0.42, 0.28, 0.01), 400);
-    }
-
-    function playExplosionSound() {
-      stopSoothingMusic();
-      playTone(150, 'sawtooth', 0.35, 0.32, 0.005);
-      setTimeout(() => playTone(95, 'triangle', 0.45, 0.35, 0.005), 90);
-      setTimeout(() => playTone(60, 'sine', 0.5, 0.3, 0.01), 200);
-    }
-
-    let width, height;
-    function resize() {
-      const rect = canvas.parentElement.getBoundingClientRect();
-      width = canvas.width = rect.width;
-      height = canvas.height = rect.height;
-    }
-    window.addEventListener('resize', resize);
-    resize();
-
-    let running = false;
-    let lastTime = 0;
-    let elapsedTime = 0;
-    let waveCount = 0;
-    let speedStepCount = 0;
+        audioBadge.style.color = '#4
