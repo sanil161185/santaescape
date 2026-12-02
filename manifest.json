@@ -1,4 +1,22 @@
 {
+  {
+  "name": "Santa Escape",
+  "short_name": "Santa Escape",
+  "description": "Christmas Santa & Reindeer escape arcade game.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
   "background_color": "#ffffff",
   "dir": "ltr",
   "display": "standalone",
