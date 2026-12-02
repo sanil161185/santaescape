@@ -1,1 +1,17 @@
-
+{
+  "background_color": "#ffffff",
+  "dir": "auto",
+  "display": "standalone",
+  "name": "santaescape",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "santa_escape",
+  "start_url": "/",
+  "theme_color": "#ffffff",
+  "description": "Guide Santa through an escalating holiday arena! Dodge wild yellow and frosty blue reindeers, evade relentless monster elfs that speed up over time, grab festive gift power-ups, and defuse 2-second impact bombs to claim the ultimate Victory Star.",
+  "lang": "en",
+  "categories": [
+    "entertainment",
+    "games"
+  ]
+}
